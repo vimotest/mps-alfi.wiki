@@ -1,0 +1,47 @@
+# Devkits and generation plans
+
+Choose the devkit according to the source model and the outputs you want. A devkit exposes languages and solutions to the model. Its optional generation-plan reference selects the plan that MPS uses when generating that model. The plan describes when to run transformations and where to split the input into independent target branches. [Architecture and generation pipeline](Architecture-and-Generation-Pipeline) · [Core language reference](Core-Language-Reference)
+
+## Configure an ALFI model
+
+In the model's properties, add the appropriate devkit to its used languages and devkits. Import any models that contain declarations your code references. For example, the comparison-test model uses `alfi.all.devkit` and explicitly imports `alfStandardModelLibrary`. The devkit makes the library *solution* available. The model import identifies the particular *model* containing its referenced declarations. To inspect generation in MPS, enable transient models, make the model and open the final transient in the branch you want to inspect. [Comparison-test model](https://github.com/vimotest/mps-alfi/blob/08797f7418fb6ca51455b86f955985b76edec9cd/solutions/alfi.compitest/models/alfi.compitest.mps#L2-L10) · [Project usage instructions](https://github.com/vimotest/mps-alfi/blob/08797f7418fb6ca51455b86f955985b76edec9cd/README.md#usage)
+
+| Devkit | Direct language exports | Extends | Direct solution exports | Selected plan root |
+|---|---|---|---|---|
+| [alfi.core.devkit](https://github.com/vimotest/mps-alfi/blob/08797f7418fb6ca51455b86f955985b76edec9cd/devkits/alfi.core.devkit/alfi.core.devkit.devkit) | `alfi`, `alfi.PrimitiveMapping` | — | `alfi.StandardModelLibrary` | None specified |
+| [alfi.java.devkit](https://github.com/vimotest/mps-alfi/blob/08797f7418fb6ca51455b86f955985b76edec9cd/devkits/alfi.java.devkit/alfi.java.devkit.devkit) | `alfi.toJavaBaseLanguage` | Core | `alfi.genplan` | `AlfiToJavaBaselanguage` |
+| [alfi.cpp.devkit](https://github.com/vimotest/mps-alfi/blob/08797f7418fb6ca51455b86f955985b76edec9cd/devkits/alfi.cpp.devkit/alfi.cpp.devkit.devkit) | `CppBaseLanguage`, `alfi.toCppBaseLanguage` | Core | `alfi.genplan` | `AlfiToCppBaselanguage` |
+| [alfi.cs.devkit](https://github.com/vimotest/mps-alfi/blob/08797f7418fb6ca51455b86f955985b76edec9cd/devkits/alfi.cs.devkit/alfi.cs.devkit.devkit) | `CsBaseLanguage`, `alfi.toCsBaseLanguage` | Core | `alfi.genplan` | `AlfiToCsBaselanguage` |
+| [alfi.all.devkit](https://github.com/vimotest/mps-alfi/blob/08797f7418fb6ca51455b86f955985b76edec9cd/devkits/alfi.all.devkit/alfi.all.devkit.devkit) | `alfi`, `alfi.PrimitiveMapping` | C++, C#, Java devkits | `alfi.genplan`, `alfi.StandardModelLibrary` | `AlfiMain` |
+
+For a model that needs only the Java output, the Java devkit already inherits the ALFI language and standard library through the core devkit. For source inspection across targets, the all-target devkit selects the plan with three forks and a fourth, textual ALF result. The core devkit itself supplies no target selection.
+
+## Read the four ALFI plans
+
+The `alfi.genplan` solution holds four plan models. The main plan imports the three target plan models. Each target plan names its transformations through language entries and has an empty model-import list. Every explicit transform in these four plans requests an individual step per generator. The table preserves both the order of transforms and the order of entries within a transform. [Plan solution](https://github.com/vimotest/mps-alfi/blob/08797f7418fb6ca51455b86f955985b76edec9cd/solutions/alfi.genplan/alfi.genplan.msd)
+
+| Plan | Operations in declaration order | Typical output |
+|---|---|---|
+| [AlfiMain](https://github.com/vimotest/mps-alfi/blob/08797f7418fb6ca51455b86f955985b76edec9cd/solutions/alfi.genplan/models/alfi.genplan.alfi.main%40genplan.mps) | Fork Java, fork C++, fork C#, then transform `alfi` on the continuing branch | All three code targets and textual `.alf` |
+| [AlfiToJavaBaselanguage](https://github.com/vimotest/mps-alfi/blob/08797f7418fb6ca51455b86f955985b76edec9cd/solutions/alfi.genplan/models/alfi.genplan.alfi.toJavaBaseLanguage%40genplan.mps) | First transform lists `alfi.simplifyAlfiLanguage`, then `alfi.toJavaBaseLanguage`. Second transform lists `jetbrains.mps.baseLanguage.unitTest`, `jetbrains.mps.baseLanguage`, then an `Extend` entry for `jetbrains.mps.baseLanguage` | [Java](Target-Java) |
+| [AlfiToCppBaselanguage](https://github.com/vimotest/mps-alfi/blob/08797f7418fb6ca51455b86f955985b76edec9cd/solutions/alfi.genplan/models/alfi.genplan.alfi.toCppBaseLanguage%40genplan.mps) | One transform lists `alfi.simplifyAlfiLanguage`, then `alfi.toCppBaseLanguage` | [C++ headers and source](Target-Cpp) |
+| [AlfiToCsBaselanguage](https://github.com/vimotest/mps-alfi/blob/08797f7418fb6ca51455b86f955985b76edec9cd/solutions/alfi.genplan/models/alfi.genplan.alfi.toCsBaseLanguage%40genplan.mps) | One transform lists `alfi.simplifyAlfiLanguage`, then `alfi.toCsBaseLanguage` | [C#](Target-CSharp) |
+
+A fork gives its target plan the model at the fork point. For example, the C++ transformation receives ALFI even though Java is the first fork. The core textual branch also works from ALFI. For a missing or unexpected output, identify the plan selected by the input devkit, then inspect the transient model immediately before the relevant target transformation.
+
+## Add a domain language before ALFI
+
+The sample project shows how to distribute a DSL with a plan of its own. Each sample devkit extends `alfi.all.devkit`, directly exports its domain language, `AlfiSamples.genplan` and its own runtime solution, and selects its own main plan. The Hamster devkit exports `HamsterSimulatorLanguage.runtime` and selects `hamsterMain@genplan`. The software-component devkit exports `SoftwareComponentLanguage.runtime` and selects `swcMain@genplan`. [Hamster devkit](https://github.com/vimotest/mps-alfi-samples/blob/ff39e9468e911549c8fe143f8294597e74644452/devkits/HamsterSimulatorLanguage.devkit/HamsterSimulatorLanguage.devkit.devkit) · [Software-component devkit](https://github.com/vimotest/mps-alfi-samples/blob/ff39e9468e911549c8fe143f8294597e74644452/devkits/SoftwareComponentLanguage.devkit/SoftwareComponentLanguage.devkit.devkit)
+
+Both main plans import four models, `toAlf@genplan`, `toCpp@genplan`, `toCs@genplan` and `toJava@genplan`. Each model contains separate Hamster and software-component plan roots. Each main plan forks its own ALF, C++ and C# roots in that order, then **includes** its Java plan on the continuing branch. [Hamster main plan](https://github.com/vimotest/mps-alfi-samples/blob/ff39e9468e911549c8fe143f8294597e74644452/solutions/AlfiSamples.genplan/models/hamsterMain%40genplan.mps) · [Software-component main plan](https://github.com/vimotest/mps-alfi-samples/blob/ff39e9468e911549c8fe143f8294597e74644452/solutions/AlfiSamples.genplan/models/swcMain%40genplan.mps)
+
+| Sample plan model | Steps after the initial domain-language transform |
+|---|---|
+| [toAlf](https://github.com/vimotest/mps-alfi-samples/blob/ff39e9468e911549c8fe143f8294597e74644452/solutions/AlfiSamples.genplan/models/toAlf%40genplan.mps) | Transform `alfi` for textual ALF. |
+| [toCpp](https://github.com/vimotest/mps-alfi-samples/blob/ff39e9468e911549c8fe143f8294597e74644452/solutions/AlfiSamples.genplan/models/toCpp%40genplan.mps) | Transform with `alfi.simplifyAlfiLanguage` followed by `alfi.toCppBaseLanguage`. The software-component plan ends with an additional transform with no entries. |
+| [toCs](https://github.com/vimotest/mps-alfi-samples/blob/ff39e9468e911549c8fe143f8294597e74644452/solutions/AlfiSamples.genplan/models/toCs%40genplan.mps) | Transform with `alfi.simplifyAlfiLanguage` followed by `alfi.toCsBaseLanguage`. The software-component plan also has the trailing empty transform. |
+| [toJava](https://github.com/vimotest/mps-alfi-samples/blob/ff39e9468e911549c8fe143f8294597e74644452/solutions/AlfiSamples.genplan/models/toJava%40genplan.mps) | Transform with `alfi.toJavaBaseLanguage` directly, then run the unit-test, BaseLanguage and BaseLanguage `Extend` entries used in the core Java plan. |
+
+For a new DSL, implement the domain-to-ALFI transformation once and put it first in each supported target branch. Give the DSL devkit a reference to its main plan and export any runtime declarations the generated ALFI uses. The first transient after the domain transform lets you check the generated units, classes and references before any backend handles them. [Samples and examples](Samples-and-Examples)
+
+**Walkthrough.** The Hamster sandbox model uses `HamsterSimulatorLanguage.devkit`, explicitly imports `wrappers.cppWrappers` and declares a program named `HelloPaule`. Generating the model through `HamsterMain.genplan` routes that program through the domain generator on each branch. The checked-in results include `HelloPauleHamsterProgram.alf`, `.h`, `.cpp`, `.cs` and `.java` under the same generated package. Open the first transient after the domain transform to inspect the ALFI program, then compare its behavior with the generated source for one target. [Input model](https://github.com/vimotest/mps-alfi-samples/blob/ff39e9468e911549c8fe143f8294597e74644452/languages/HamsterSimulatorLanguage.sandbox/models/HamsterSimulatorLanguage.sandbox.mps) · [Generated files](https://github.com/vimotest/mps-alfi-samples/tree/ff39e9468e911549c8fe143f8294597e74644452/languages/HamsterSimulatorLanguage.sandbox/source_gen/HamsterSimulatorLanguage/sandbox)
