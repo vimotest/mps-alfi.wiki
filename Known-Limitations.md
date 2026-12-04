@@ -12,7 +12,7 @@ The historical [implemented checklist](https://github.com/vimotest/mps-alfi/blob
 | Automatic declaration by assignment | The known-problems document lists assigning to an as-yet undeclared name as unsupported. Prefer an explicit typed local declaration. |
 | Scopes and assigned sources | ALF's variable visibility and assigned-source semantics need more than target language block scoping. The historical notes call out locals assigned in branches and loops; do not assume target scoping is equivalent. |
 | Parameter modes | The model can represent directions, but the known-problems document lists `out`/`inout` target handling as unfinished. A structural direction field is not evidence that target copy-in/copy-out semantics work. |
-| Numeric behavior | Natural, UnlimitedNatural and BitString target representations are bounded machine values. The notes flag integer/real conversion and division differences. An unbounded `*` value cannot generally become a target runtime number. |
+| Numeric behavior | Natural, UnlimitedNatural and BitString target representations are bounded machine values. The notes flag integer/real conversion and division differences. All three target generators reject an unbounded runtime `*` literal; multiplicity bounds such as `[*]` remain supported. |
 | Collection semantics | Not every declared function has a mapping for every backend. Returning sequences and advanced operations need particular care. Ordered uniqueness and optionality may use different target containers. |
 | Unit layout | Historical notes report incorrect Java/C++ transformation of virtual packages, [issue 9](https://github.com/vimotest/mps-alfi/issues/9). Inspect the generated namespace and folder when arranging units. |
 
@@ -22,7 +22,11 @@ For authoring checks and their actual scope, see [Editor, typesystem and constra
 
 - **Java:** equality uses `Objects.equals`; datatype classes do not automatically gain value equality. Sequence literals in the inspected output use `Arrays.asList`, so adding or removing elements through that list can fail. Index conversion preserves ALF's one-based API, but the inspected `get` operations can throw on an absent index before a later null fallback is reached. See [Java target and concrete artifacts](Target-Java).
 - **C++:** class values use shared pointers, optional values can add `std::optional`, and generated code depends on the wrapper headers and the target container mapping. For example, mapping an ordered set to `std::set` imposes the C++ comparator's order. See [C++ target](Target-Cpp).
-- **C#:** target wrappers, nullable handling, activity entry points and supported collection operations must be assessed from the C# backend. Older prose describing only Java and C++ omits an implemented target. See [C# target](Target-CSharp).
+- **C#:** sequence lookup wrappers check the upper bound but not negative indexes. An ALFI position of `0` becomes a C# index of `-1` and can throw. See [C# target](Target-CSharp).
+
+C++ and C# loops use one loop variable and require an explicit type for a non-range sequence variable. The editor also offers inferred and multiple-variable forms that these backends do not fully implement. See [loop forms and target restrictions](Statements-and-Control-Flow#branches-and-loops).
+
+Mapped collection operations can also retain target indexing conventions. See [collection operation semantics](Standard-Library-and-Primitive-Mapping#collection-operations) before relying on `indexOf`, `addAllAt` or `replaceAt`.
 
 ## Sample snapshot discrepancies
 

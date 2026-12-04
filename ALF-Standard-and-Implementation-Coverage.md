@@ -1,6 +1,6 @@
 # Alf standard and implementation coverage
 
-ALFI targets **OMG Alf 1.1 (July 2017)**. At revision `08797f7`, authors can model classes, datatypes, activities, control flow and a substantial expression subset in MPS. ALFI generates Alf text and has Java, C++ and C# backends. Coverage varies by construct and target. This inventory makes **no formal conformance claim**, including at the Minimum level. [Project baseline][readme] · [Core language reference](Core-Language-Reference) · [Generation plans](Devkits-and-Generation-Plans)
+ALFI targets **OMG Alf 1.1 (July 2017)**. At the inspected revision, authors can model classes, datatypes, activities, control flow and a substantial expression subset in MPS. ALFI generates Alf text and has Java, C++ and C# backends. Coverage varies by construct and target. This inventory makes **no formal conformance claim**, including at the Minimum level. [Project baseline][readme] · [Core language reference](Core-Language-Reference) · [Generation plans](Devkits-and-Generation-Plans)
 
 The earlier **Alf 1.0.1 (October 2013)** uses the same broad organization. Edition matters when looking up individual features. Real literals (§7.8.6), null-coalescing expressions (§8.6.9) and the dedicated real-function subsection (§11.4.4) appear in 1.1. The tables use 1.1 numbering throughout. [2013 contents](https://www.omg.org/spec/ALF/1.0.1/PDF#page=5) · [2017 contents](https://www.omg.org/spec/ALF/1.1/PDF#page=5)
 
@@ -21,7 +21,7 @@ The earlier **Alf 1.0.1 (October 2013)** uses the same broad organization. Editi
 | 7.1–7.4 Input, line endings, tokens, whitespace | Outside scope | MPS edits cells. Layout and TextGen supply token boundaries, spaces and newlines. Free-form input tokenization is outside that workflow. |
 | 7.5.1–7.5.3 Comments | Partial | Line and block comments occupy their own list entries. Documentation attaches to a documented element. Arbitrary inter-token placement is unavailable. |
 | 7.6–7.7 Names and reserved words | Supported in editor | Validators distinguish ordinary identifiers and quoted unrestricted names. Ordinary identifiers exclude reserved words and Boolean literals. |
-| 7.8.1–7.8.6 Primitive literals | Partial | Boolean, natural, unbounded, string and real forms exist. Binary and hex prefixes use lowercase, hex letters uppercase, real exponents lowercase. A runtime unbounded value can fail generation. |
+| 7.8.1–7.8.6 Primitive literals | Partial | Boolean, natural, unbounded, string and real forms exist. Binary and hex prefixes use lowercase, hex letters uppercase, real exponents lowercase. All three target generators reject an unbounded runtime literal. |
 | 7.9–7.10 Punctuation and operators | Outside scope as tokens | Editors project punctuation and operator spellings for the available nodes. Operator coverage follows clause 8. |
 
 [OMG §7](https://www.omg.org/spec/ALF/1.1/PDF#page=27) · [Name validation][names] · [Literal expressions and editor examples](Expressions-and-Sequences)
@@ -57,7 +57,7 @@ The earlier **Alf 1.0.1 (October 2013)** uses the same broad organization. Editi
 | 9.8 Branching | Partial | Groups of guards and a final else are modeled. The tracked Java, C++ and C# examples lower concurrent `or if` guards to ordered branches. |
 | 9.9 Switch | Absent | No switch statement. |
 | 9.10–9.11, 9.13–9.14 While, do, break and return | Supported in model | Fixtures show pre-test and post-test loops, early loop exit and return values. |
-| 9.12 For | Partial | Typed, inferred and range variables exist. The structure admits multiple variables. The C# template records a single-variable limit. |
+| 9.12 For | Partial | Typed, inferred and range variables exist. The structure admits multiple variables. C++ and C# use one variable and require a typed variable for non-range sequence loops. |
 | 9.15–9.16 Accept and classify | Absent | Neither statement is present. |
 
 [OMG §9](https://www.omg.org/spec/ALF/1.1/PDF#page=103) · [Statement fixtures and generated branches](Statements-and-Control-Flow) · [C# loop translation](Target-CSharp)
@@ -84,7 +84,7 @@ The earlier **Alf 1.0.1 (October 2013)** uses the same broad organization. Editi
 | 11.1 Organization | Partial | The ALFI solution models five packages under `Alf::Library`. Execution also needs mappings and target implementations. |
 | 11.2 ActionLanguage profile | Outside scope | ALFI stores stereotype annotations. It omits the standard UML profile implementation. |
 | 11.3.1–11.3.3 Primitive types | Partial | All seven types are declared. Integer, Natural, UnlimitedNatural and BitString share a bounded integer representation on the three targets. |
-| 11.4.1–11.4.8 Primitive behaviors | Partial | Five numeric or Boolean packages supply `ToString`. String functions and 25 capitalized sequence functions are declared. The shipped mapping definitions lack rules for those string and sequence declarations. |
+| 11.4.1–11.4.8 Primitive behaviors | Partial | Five numeric or Boolean packages supply `ToString`. String functions and 25 capitalized sequence functions are declared, but their names and parameter directions differ from the standard. For example, ALFI has mutating `Add` with an `inout` sequence, while the standard has `Including` with an input sequence and a result. The shipped mapping definitions lack rules for those string functions and capitalized sequence functions. |
 | 11.5 Basic I/O | Partial | Target wrappers implement simplified `ReadLine` and `WriteLine` signatures. The standard also exposes fUML I/O and common classes. |
 | 11.6 Collection functions | Partial | Of 25 modeled lower-case operations, 18 have active Java mapping rules, seven C++ and twelve C#. For example, all three map `size`, while only Java maps `includesAll`. |
 | 11.7.1–11.7.10 Collection classes | Partial | The model includes Bag, Collection, List, Map, OrderedSet, Queue and Set. It spells Deque as `Dequeue`, omits Entry and adds ArrayList and LinkedList. Available target classes and methods vary. |

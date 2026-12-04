@@ -58,7 +58,7 @@ cmake --build solutions/alfi.compitest/build
 sh ./gradlew generateCsprojFiles
 dotnet build solutions/alfi.compitest/dotnet-build/Compitest.sln
 sh ./gradlew installAlf
-sh ./gradlew compitestRunTests
+COMPITEST_JAVA="$PWD/build/mps-bundle/mps/jbr/bin/java" sh ./gradlew compitestRunTests
 ```
 
 `compitestRunTests` depends on the tasks that copy the C++ and C# binaries. Native compilation and interpreter installation are separate prerequisites. The aggregate `compiTest` task adds `mpsBuild` ahead of comparison. The integration workflow invokes the reusable build on selected branch pushes or manual dispatch. The release workflow reuses it on version-tag pushes. [Task dependencies][tasks] · [Copy tasks][copy] · [Interpreter installer][install] · [Integration][integration] · [Release][release]

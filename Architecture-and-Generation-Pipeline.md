@@ -7,6 +7,7 @@ flowchart LR
   DSL[Domain language model] -->|DSL-specific generator| ALFI[ALFI model]
   ALFI --> S[Optional-expression simplification]
   S --> J[Java BaseLanguage]
+  ALFI -.->|sample Java plans| J
   S --> CPP[CppBaseLanguage]
   S --> CS[CsBaseLanguage]
   ALFI --> ALF[Textual .alf]
@@ -14,6 +15,8 @@ flowchart LR
   CPP --> CC[.h and .cpp]
   CS --> CSHARP[.cs]
 ```
+
+The core ALFI target plans schedule simplification for all three languages. The two sample DSL Java plans use the direct path shown by the dashed arrow. [Plan details](Devkits-and-Generation-Plans)
 
 The transformation boundary matters. A DSL generator creates `Unit`, classifier, operation, statement and expression nodes, and resolves references among them. It does not have to implement Java syntax or split a C++ class into a header and source file. Each target backend supplies that translation. Platform libraries still need explicit primitive mappings or target wrappers. [Core language](Core-Language-Reference) · [Primitive mapping](Standard-Library-and-Primitive-Mapping)
 

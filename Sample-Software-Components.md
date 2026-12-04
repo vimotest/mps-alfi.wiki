@@ -2,7 +2,7 @@
 
 A shopping cart can submit an order before its author has chosen an ordering component. The component declares a required port, calls an operation on it, and leaves the choice of provider to the enclosing composite. In the Software Component language, MPS models describe these contracts and connections. ALFI supplies the statements, expressions and state inside a component. The generator brings both parts together as classes and operation calls. [Language structure][SwcStructure] · [Generator templates][SwcGen]
 
-Open `SoftwareComponentLanguage.sandbox` in the companion project. Start with `MyPackage` to trace a single dependency, then open `Order` to follow a checkout through three components. The same model contains the Webstore component test and two ordinary ALFI units defining `ProductStock` and `OrderInfo`. Examples and generated sources on this page refer to sample commit `ff39e9468e911549c8fe143f8294597e74644452`. [Sample repository][Repo] · [Sandbox model][Swc]
+Open `SoftwareComponentLanguage.sandbox` in the companion project. Start with `MyPackage` to trace a single dependency, then open `Order` to follow a checkout through three components. The same model contains the Webstore component test and two ordinary ALFI units defining `ProductStock` and `OrderInfo`. Examples and generated sources on this page refer to the linked MPS 2026.2 sample revision. [Sample repository][Repo] · [Sandbox model][Swc]
 
 ## Reading a component in the editor
 

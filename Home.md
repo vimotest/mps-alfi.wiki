@@ -2,14 +2,14 @@
 
 **Write a DSL-to-ALFI transformation once, then generate Java, C++ and C# through shared backends.** ALFI is a projectional implementation of a subset of OMG's Action Language for foundational UML in JetBrains MPS. Textual ALF is also generated for inspection and use with the Alf Reference Implementation. [Architecture and generation pipeline](Architecture-and-Generation-Pipeline)
 
-This wiki gathers the implemented language, generators, runtime mappings, development workflow and both sample DSLs into a reference that can be read without MPS or an MCP connection. Examples distinguish authored models, reconstructed editor notation and checked-in generated output. ALFI remains a research prototype; a concept's presence does not establish full ALF conformance or equivalent behavior across targets.
+This wiki gathers the implemented language, generators, runtime mappings, development workflow and both sample DSLs into a reference that can be read without running MPS. Examples distinguish authored models, reconstructed editor notation and checked-in generated output. ALFI remains a research prototype; a concept's presence does not establish full ALF conformance or equivalent behavior across targets.
 
 ## Start here
 
 - [Architecture and generation pipeline](Architecture-and-Generation-Pipeline) — the idea, module boundaries and transformation stages.
 - [Getting started and building](Getting-Started-and-Building) — MPS 2026.2, dependencies and build commands.
 - [Devkits and generation plans](Devkits-and-Generation-Plans) — select outputs and integrate a new DSL.
-- [ALF standard and implementation coverage](ALF-Standard-and-Implementation-Coverage) — the supplied 2013 and 2017 specifications, supported syntax and semantic limits.
+- [ALF standard and implementation coverage](ALF-Standard-and-Implementation-Coverage) — ALF 1.0.1 and 1.1, supported syntax and semantic limits.
 
 ## Language reference
 
@@ -41,6 +41,6 @@ See [Testing and validation](Testing-and-Validation) for model tests, compiler c
 
 ## Evidence and scope
 
-The reference describes the MPS 2026.2 source snapshots [mps-alfi `08797f7`](https://github.com/vimotest/mps-alfi/tree/08797f7418fb6ca51455b86f955985b76edec9cd) and [mps-alfi-samples `ff39e94`](https://github.com/vimotest/mps-alfi-samples/tree/ff39e9468e911549c8fe143f8294597e74644452). Source links are pinned so that an explanation stays tied to the implementation inspected. The [coverage and validation record](Reference-Coverage-and-Validation) states what was inspected and what was executed.
+The reference describes the MPS 2026.2 source snapshots [mps-alfi](https://github.com/vimotest/mps-alfi/tree/08797f7418fb6ca51455b86f955985b76edec9cd) and [mps-alfi-samples](https://github.com/vimotest/mps-alfi-samples/tree/ff39e9468e911549c8fe143f8294597e74644452). Source links are pinned so that an explanation stays tied to the implementation inspected. The [coverage and validation record](Reference-Coverage-and-Validation) states what was inspected and what was executed.
 
-The normative language reference is [OMG ALF 1.1](https://www.omg.org/spec/ALF/1.1), formal/2017-07-04. The earlier supplied formal/2013-09-01 is ALF 1.0.1. This wiki summarizes the relationship to the implementation; it does not reproduce either specification. The [ViMoTest wiki](https://github.com/vimotest/mps-vimotest/wiki) provided the organizational reference for a standalone metamodel and examples guide.
+The normative language reference is [OMG ALF 1.1](https://www.omg.org/spec/ALF/1.1), formal/2017-07-04. The earlier formal/2013-09-01 is ALF 1.0.1. This wiki summarizes the relationship to the implementation; it does not reproduce either specification.
