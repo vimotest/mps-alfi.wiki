@@ -32,7 +32,7 @@ Mapped collection operations can also retain target indexing conventions. See [c
 
 The [complete samples inventory](Samples-and-Examples) records the source links for these findings:
 
-- In the checked-in Java Hamster test suite, two grain assertions compare each observed value to itself. The corresponding ALF, C++ and C# artifacts retain explicit zero expectations. A passing Java test alone would therefore not validate those grain counts.
+- Previously, in the checked-in Java Hamster test suite, two grain assertions compared each observed value to itself. This was fixed in `mps-alfi` commit [`3ff1c2e`](https://github.com/vimotest/mps-alfi/commit/3ff1c2e) (release `2026.2.1`, [vimotest/mps-alfi#18](https://github.com/vimotest/mps-alfi/issues/18)) and regenerated in `mps-alfi-samples` commit [`4486379`](https://github.com/vimotest/mps-alfi-samples/commit/4486379) (release `2026.2.1`), so the Java suite now compares against the expected `Integer.valueOf(0)`.
 - The Hamster Demo places a grain at `(5, 1)`, while the modeled field assertion checks `(1, 5)`. That assertion concerns a different cell.
 - In the Software Component `MyPackage` example, the model groups a calculation as `foo * (bar + MyFactor())`, while the four tracked text artifacts spell `foo * bar + MyFactor()`. The first call happens to agree; later calls can diverge. Treat source model intent and tracked text behavior separately.
 - The samples README's direct Hamster ALF command points at `swc/alf`; the scripts use `hamster/alf`. Follow the corrected commands in [Samples and examples](Samples-and-Examples).

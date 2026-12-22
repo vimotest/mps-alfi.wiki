@@ -83,7 +83,7 @@ Both devkits extend `alfi.all.devkit`, export their own DSL, runtime and the sha
 
 ## Build and run
 
-Run these commands from the **samples repository**. Use `./gradlew` on Unix or `.\gradlew.bat` on Windows. The checked-in wrapper is Gradle 8.10.2. The build selects MPS 2026.2 and ALFI, CppBaseLanguage and CsBaseLanguage 2026.2.0. Gradle project properties `alfiPluginUrl`, `cppBaseLanguagePluginUrl` and `csBaseLanguagePluginUrl` override the sample build’s three plugin archive URLs. [Build definition][Build] · [Wrapper version][Wrapper]
+Run these commands from the **samples repository**. Use `./gradlew` on Unix or `.\gradlew.bat` on Windows. The checked-in wrapper is Gradle 8.10.2. The build selects MPS 2026.2, ALFI 2026.2.1, and CppBaseLanguage and CsBaseLanguage 2026.2.0. Gradle project properties `alfiPluginUrl`, `cppBaseLanguagePluginUrl` and `csBaseLanguagePluginUrl` override the sample build’s three plugin archive URLs. [Build definition][Build] · [Wrapper version][Wrapper]
 
 ```sh
 ./gradlew prepareMps

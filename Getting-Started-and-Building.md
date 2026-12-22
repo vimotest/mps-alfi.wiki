@@ -19,7 +19,7 @@ The first preparation downloads MPS, the OS-specific JBR and the plugins below. 
 | Dependency | Checkout | Gradle URL property | Default release asset |
 |---|---|---|---|
 | TextGenGen | ALFI | `textGenGenPluginUrl` | [TextGenGen.zip, 2026.2.0](https://github.com/Fumapps/textGenGen/releases/download/2026.2.0/TextGenGen.zip) |
-| ALFI | Samples | `alfiPluginUrl` | [alfi.zip, 2026.2.0](https://github.com/vimotest/mps-alfi/releases/download/2026.2.0/alfi.zip) |
+| ALFI | Samples | `alfiPluginUrl` | [alfi.zip, 2026.2.1](https://github.com/vimotest/mps-alfi/releases/download/2026.2.1/alfi.zip) |
 | CppBaseLanguage | Both | `cppBaseLanguagePluginUrl` | [CppBaseLanguage.zip, 2026.2.0](https://github.com/Fumapps/CppBaseLanguage/releases/download/2026.2.0/CppBaseLanguage.zip) |
 | CsBaseLanguage | Both | `csBaseLanguagePluginUrl` | [CsBaseLanguage.zip, 2026.2.0](https://github.com/Fumapps/CsBaseLanguage/releases/download/2026.2.0/CsBaseLanguage.zip) |
 
